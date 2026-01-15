@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detector</title>
+</head>
+<style>
+    body{
+        padding: 20px 190px;
+        margin: 20px;
+        background-color:rgb(188, 239, 255);
+        justify-content: center;
+        text-align: center;
+    }
+    .box{
+        width: 80%;
+        padding: 50px;
+        margin: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        justify-content: center;
+        text-align: left;
+    }
+    .msg{
+        padding: 10px;
+        margin: 2px;
+        border: 2px solid black;
+        height: 200px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .pred{
+        padding: 10px;
+        margin: 10px;
+        cursor: pointer;
+        height: 25px;
+        display: flex;
+        align-items: center;
+    }
+</style>
+<body>
+    <h1>EMAIL CLASSIFIER</h1>
+    <form action="/predict" method="post">
+        <div class="box">
+            <p>Enter the email/message:</p>
+            <div>
+                <textarea name="email" placeholder="Enter..." class="msg">{{email}}</textarea>
+            </div>
+            <div>
+                <button type="submit" class="pred">Predict</button>
+            </div>
+        </div>
+    </form>
+    {% if prediction %}
+        {% if "SPAM" in prediction %}
+                <body style="background-color: #ffcccc;">
+                <h2>{{prediction}}</h2>
+            
+        {% else %}
+        
+                <body style="background-color: #ccffcc;">
+                <h2>{{prediction}}</h2>
+            
+        {% endif %}
+        <body style="background-color: rgb(188, 239, 255);">
+    {% endif %}
+</body>
+</html>
